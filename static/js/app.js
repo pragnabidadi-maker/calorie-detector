@@ -544,30 +544,6 @@
         return line ? `<div class="calorie-check ${line[0]}">${line[1]}</div>` : "";
     }
 
-    function datasetSummary(ver) {
-        if (!ver) return "";
-        if (!ver.available) {
-            return `<div class="dataset-check"><div class="dataset-check-title">Dataset check</div>
-                    <div class="dataset-check-note">Unavailable: ${esc(ver.reason || "local model not loaded")}</div></div>`;
-        }
-        if (!ver.local_top || !ver.local_top.length) return "";
-        const notes = {
-            verified:    "The trained model agrees with Gemini.",
-            mismatch:    "The trained model sees something different. This is a hint to double-check, not proof Gemini is wrong (model test accuracy: 89%).",
-            uncertain:   "The trained model is not confident about this image.",
-            not_covered: "Gemini's food isn't one of the 43 dataset classes, so the trained model can't confirm it.",
-            dish_identified: `Gemini listed ingredients or foods outside the 43 classes. The trained model identifies the whole dish as ${esc(ver.local_top[0].label)}.`,
-        };
-        const top = ver.local_top.map((t) =>
-            `<span class="dataset-pred">${esc(t.label)} <b>${Math.round(t.confidence * 100)}%</b></span>`).join("");
-        return `
-            <div class="dataset-check">
-                <div class="dataset-check-title">Dataset check — trained MobileNetV2 model</div>
-                <div class="dataset-preds">${top}</div>
-                <div class="dataset-check-note">${notes[ver.summary] || ""}</div>
-            </div>`;
-    }
-
     function renderResults(items, verification) {
         const vItems = (verification && verification.available && verification.items) || [];
         // Build individual item cards
@@ -648,7 +624,7 @@
             html = mealSummary + html;
         }
 
-        resultDisplay.innerHTML = datasetSummary(verification) + html;
+        resultDisplay.innerHTML = html;
     }
 
     function nutrientCard(label, value, unit) {

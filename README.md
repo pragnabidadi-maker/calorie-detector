@@ -44,8 +44,10 @@ roti → chapati, golgappa → paani puri) and compared with the model's top-3 p
 | Side item | The main dish was verified; the single-label model can't judge chutneys or sides |
 | Not in the 43-class dataset | Gemini's food is outside the dataset, so it can't be checked |
 
-If Gemini lists ingredients (paneer, spinach) instead of a dish, but the model is confident about the whole
-dish (palak paneer, 96 %), the result says so.
+Results appear in the UI as a badge on each item. The model's top-3 predictions are included in the
+`verification` field of the server response (and in the server log) but are not shown on the page. If Gemini
+lists ingredients (paneer, spinach) instead of a dish while the model is confident about the whole dish
+(palak paneer, 96 %), the response summary is `dish_identified`.
 
 **Calorie check.** Gemini's kcal/100 g is compared with the INDB value for the matched class; within ±30 %
 counts as consistent. Classes with no INDB entry and the six flagged INDB rows (see data-quality note) are
@@ -57,7 +59,7 @@ Example scans of held-out test photos:
 |---|---|---|
 | Idli plate | Idli, sambar, chutneys | Idli verified (100 %); calories 130 vs INDB 138 kcal/100 g consistent; chutneys marked as side items |
 | Jalebi | Jalebi | Verified (100 %); no INDB entry, calorie check skipped |
-| Palak paneer | Paneer, spinach curry, chilli | Model identifies the dish as palak paneer (96 %) |
+| Palak paneer | Paneer, spinach curry, chilli | Items not in the dataset; model's own prediction is palak paneer (96 %) |
 | Samosa | Samosa | Disagrees: the model said kadai paneer (94 %) — an error by the model on this photo |
 
 Limitations: the model recognises 43 foods, one per image, at 89 % test accuracy, so a disagreement is a
